@@ -102,7 +102,7 @@ def service(
     return ConfigurationService(registry, FakeSecrets(env, file_names), StaticHeldKeyCatalog(held), outputs)
 
 
-DB_PASSWORD = Credential(("OUT_PASSWORD",), "README.md#outputs", required=False, how_to_get="Password of a destination.")
+DB_PASSWORD = Credential(("OUT_PASSWORD",), "docs/operations.md#outputs", required=False, how_to_get="Password of a destination.")
 
 
 class TestConfigurationService:
@@ -160,11 +160,11 @@ class TestConfigurationService:
             ("pair", "PAIR_SPARE_USER", ConfigKind.HELD, False, False),
             ("pair", "PAIR_SPARE_PASSWORD", ConfigKind.HELD, False, False),
         ]
-        assert (rows[-3].sign_up_url, rows[-3].description) == ("README.md#outputs", "Password of a destination.")
+        assert (rows[-3].sign_up_url, rows[-3].description) == ("docs/operations.md#outputs", "Password of a destination.")
         template = configuration.env_template()
         assert "db-secret" not in repr(rows) + template
         assert (
-            "# --- --out: credentials of output destinations (README.md#outputs)\n# How: Password of a destination.\nOUT_PASSWORD=\n\n"
+            "# --- --out: credentials of output destinations (docs/operations.md#outputs)\n# How: Password of a destination.\nOUT_PASSWORD=\n\n"
             "# ===== Held keys" in template
         )
         assert service(("OUT_PASSWORD", "OTHER"), outputs=(DB_PASSWORD,)).unknown_variables() == ["OTHER"]

@@ -384,7 +384,7 @@ def test_keys_shows_status_and_template_without_values(tmp_path: Path) -> None:
     assert code == 0 and "very-secret" not in out and "spare-secret" not in out and "db-secret" not in out
     assert [line.split() for line in out.splitlines()] == [
         ["keyed", "SCRIPTED_KEY", "secret", "required", "set", "https://sign.up/here"],
-        ["--out", "STREAM_CONSUMERS_OUTPUT_PASSWORD", "secret", "optional", "set", "README.md#outputs"],
+        ["--out", "STREAM_CONSUMERS_OUTPUT_PASSWORD", "secret", "optional", "set", "docs/operations.md#outputs"],
         ["keyed", "SCRIPTED_SPARE_KEY", "held", "-", "set", "https://sign.up/here"],
     ]
     code, out, _ = run("keys")

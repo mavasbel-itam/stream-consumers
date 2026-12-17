@@ -197,7 +197,7 @@ SINKS.update(
 
 OUTPUT_PASSWORD = Credential(
     ("STREAM_CONSUMERS_OUTPUT_PASSWORD",),
-    "README.md#outputs",
+    "docs/operations.md#outputs",
     required=False,
     how_to_get="Password of an --out destination whose URI names a user but no password (keeps it out of the process list).",
 )
@@ -225,7 +225,7 @@ def _parser() -> argparse.ArgumentParser:
     consume.add_argument(
         "--out",
         default="-",
-        help="where events go: - for standard output, a file path, or a destination (sqlite:, kafka://, mqtt://, nats://, zmq+tcp://, mongodb://, cassandra://, redis://, redis+cluster://, neo4j://, bolt://, opensearch://; README 'Outputs') (default: -)",
+        help="where events go: - for standard output, a file path, or a destination (sqlite:, kafka://, mqtt://, nats://, zmq+tcp://, mongodb://, cassandra://, redis://, redis+cluster://, neo4j://, bolt://, opensearch://; docs/operations.md 'Outputs') (default: -)",
     )
     consume.add_argument(
         "--format",

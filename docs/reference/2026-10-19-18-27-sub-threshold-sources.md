@@ -4,7 +4,7 @@ Status page, updated in place (change log at the end). Created 2026-10-19
 18:27 UTC; corrected 2026-10-19 (see the change log).
 
 The inclusion rule is a median measured rate of at least 1 event/s
-(`policy.MINIMUM_RATE = 1.0`, README "Measurements"). This page holds:
+(`policy.MINIMUM_RATE = 1.0`, `docs/operations.md` Measurements). This page holds:
 
 1. the 8 sources of **group E** (`Group.LOW_RATE`, value `"E"`): built,
    measured below 1 event/s and kept in the code;
@@ -44,7 +44,7 @@ directory, from the source's descriptor, or from a research record in
 | `entsoe` | ENTSO-E Transparency Platform — actual electricity generation per production type | http / poll | `ENTSOE_TOKEN` (required, set) | **0.010** (default areas, 600 s) | `data/reports/entsoe-20261019/` |
 | `fink` | Fink — ZTF alert livestream (LSST with other settings) | kafka / push | `FINK_KAFKA_SERVERS`, `FINK_GROUP_ID` (required, set 2026-10-21) | median **0.588** over 4 UTC days (ZTF, default topics; broker offsets) | `data/fink-ztf-20261021/hourly.json` |
 | `gfw` | Global Fishing Watch events API — fishing, encounter, loitering and port-visit events | http / poll | `GFW_API_TOKEN` (required, set) | **0** growth in 22 hourly readings | `data/gfw-growth-20261018/snapshots.jsonl` |
-| `lasair` | Lasair — Rubin Observatory LSST alerts that pass your saved filter | kafka / push | `LASAIR_KAFKA_TOPIC` (required, not set) | not measured; no alerts to deliver | README, decision of 2026-10-18 |
+| `lasair` | Lasair — Rubin Observatory LSST alerts that pass your saved filter | kafka / push | `LASAIR_KAFKA_TOPIC` (required, not set) | not measured; no alerts to deliver | the catalog, decision of 2026-10-18 |
 | `ndbc` | NOAA National Data Buoy Center — latest observation of every buoy and coastal station | http / poll | — | median **0.268** (3 rounds) | `data/reports/sampling-bytewax-20261019/` |
 | `npm` | npm registry replication changes | http / poll | — | median **0.790** | `data/reports/sampling-20261017/` |
 
@@ -52,7 +52,7 @@ directory, from the source's descriptor, or from a research record in
 
 Rates of polled sources count records that are new or changed between the
 first and the last poll of a window, divided by the time between them
-(README "How rates are measured").
+(`docs/operations.md` How rates are measured).
 
 ### 2.1 `bitstamp`
 
@@ -105,7 +105,7 @@ first and the last poll of a window, divided by the time between them
   id came from the Fink subscription form and are set since 2026-10-21 (key
   status page, section 14).
 - Removed 2026-10-18 (`908953b`): Fink's last LSST alert night was 2026-07-14
-  (README; key status page, change log 2026-10-18 05:10). Group E since
+  (the catalog; key status page, change log 2026-10-18 05:10). Group E since
   2026-10-19. The LSST server still held no alert on 2026-10-20 (key status
   page, Table 19), so the source reads Fink's ZTF stream since 2026-10-21.
 - ZTF alerts arrive only during the observing night, about 02:00–15:00 UTC.
@@ -136,7 +136,7 @@ first and the last poll of a window, divided by the time between them
 - Live check of the probe, 2026-10-19: subscribing to an invented topic is
   refused by the broker with `TopicAuthorizationFailedError` in 1.8 s.
 - Removed 2026-10-18 (`908953b`): latest Lasair detection 2026-07-14 10:03 UTC,
-  0 objects in the last 30 days (README; key status page, section 4). Group E
+  0 objects in the last 30 days (the catalog; key status page, section 4). Group E
   since 2026-10-19.
 
 ### 2.7 `ndbc`
@@ -197,7 +197,7 @@ From `docs/research/2026-10-19-02-46-bytewax-real-time-list-screening.md`
 
 | Source | Group | Below 1 event/s | Now | Where |
 |---|---|---|---|---|
-| `gdelt` | B (project document) | median 0.977 events/s at the decision of 2026-10-13; median 0.772 over the 24 rounds of `sampling-20261017` (2 rounds at ≥ 1/s, 2026-10-17 21:00 – 2026-10-18 19:44 UTC) | kept by the decision of 2026-10-13: the project document lists it | `docs/research/2026-10-13-18-54-stream-consumers-and-api-keys-record.md` (decision table and source sheet); README "Measurements" |
+| `gdelt` | B (project document) | median 0.977 events/s at the decision of 2026-10-13; median 0.772 over the 24 rounds of `sampling-20261017` (2 rounds at ≥ 1/s, 2026-10-17 21:00 – 2026-10-18 19:44 UTC) | kept by the decision of 2026-10-13: the project document lists it | `docs/research/2026-10-13-18-54-stream-consumers-and-api-keys-record.md` (decision table and source sheet); `docs/operations.md` Measurements |
 | `velib` | A (keyless) | median 0.983 events/s from the cross-check rounds available on the morning of 2026-10-13, so it was excluded | re-added on 2026-10-17 (`bc3a7fb`): over all 15 cross-check rounds its median was 4.396 events/s (11 of 15 at ≥ 1/s); 24-round median 4.578 in `sampling-20261017`, passes | same record, recomputed table and finding after it (its later summary line says "3.3"; the table gives 4.396) |
 
 ## 4. Change log

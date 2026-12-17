@@ -25,7 +25,7 @@ class Transport(Enum):
 
 
 class Group(Enum):
-    """Why a source is in the repository (see README)."""
+    """Why a source is in the repository (see docs/operations.md, Sources)."""
 
     KEYLESS = "A"
     PROJECT_DOCUMENT = "B"

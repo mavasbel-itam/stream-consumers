@@ -99,14 +99,18 @@
   scanning, push protection and Dependabot security updates stay enabled, and
   `main` refuses force pushes and deletion for everyone; a Dependabot pull
   request is redone as an own commit, never merged as it is.
-  The history was rewritten on 2026-10-20 to remove personal addresses; old
-  commit IDs map to new ones in `docs/README.md`.
+  The history was rewritten on 2026-10-20 to remove personal addresses; the
+  commit IDs in `docs/decisions.md` are the rewritten ones, and records written
+  before that date cite IDs that no longer resolve.
 - Before every commit: `uv run ruff check src tests`, `uv run ruff format --check
   src tests`, `uv run pytest --cov` (100 %), and the e2e tier (100 %). Both
   tiers need Docker (Kafka, NATS, Mosquitto and the databases).
 - Documentation in English.
-- Decision records go in `docs/plans/`, `docs/research/` and `docs/reference/`,
-  named `YYYY-MM-DD-HH-MM-<name>.md` from the system clock (UTC), and are listed
-  in `docs/README.md`. Plans and research are historical: never rewrite them,
-  add dated addenda. Reference pages are status pages updated in place with a
-  change-log row. No key value, token or personal value in any document.
+- Decisions are recorded as one line each, with its date and commit, in
+  `docs/decisions.md`. The documents are the README (what, why, prerequisites,
+  install, run, test, layout, license), `docs/architecture.md` (product tree,
+  modules, ports and adapters, dependencies, failure modes),
+  `docs/operations.md` (configuration, running, monitoring, stopping,
+  troubleshooting) and `docs/decisions.md`. The dated status pages in
+  `docs/reference/` are updated in place with a change-log row. No key value,
+  token or personal value in any document.

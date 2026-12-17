@@ -54,7 +54,7 @@ PUBLIC_ADDRESSES = {
 }
 COMMIT_IDENTITY = "mavasbel <28605223+mavasbel@users.noreply.github.com>"
 """Every author and committer: GitHub's no-reply address of the owner's account (id 28605223). The history
-was rewritten on 2026-10-20 to replace a personal address (docs/README.md, "Commit IDs before 2026-10-20")."""
+was rewritten on 2026-10-20 to replace a personal address (docs/decisions.md)."""
 NO_REPLY_DOMAIN = "users.noreply.github.com"
 PLACEHOLDER_DOMAINS = {"example.org", "example.social", "b.org", "d.io", "f.mx", "x.org", "y.org"}
 """Made-up domains of the tests' own payloads."""

@@ -661,7 +661,7 @@ async def test_keys_from_an_env_file_and_rejected_arguments(tmp_path: Path) -> N
             ["configured", "E2E_REGION", "setting", "optional", "default", "default='eu'"],
             ["keyed", "E2E_KEY", "secret", "required", "set", "https://sign.up/e2e"],
             ["settings_only", "E2E_CONTACT", "setting", "optional", "default", "default=''"],
-            ["--out", "STREAM_CONSUMERS_OUTPUT_PASSWORD", "secret", "optional", "not-set", "README.md#outputs"],
+            ["--out", "STREAM_CONSUMERS_OUTPUT_PASSWORD", "secret", "optional", "not-set", "docs/operations.md#outputs"],
             ["keyed", "E2E_SPARE_KEY", "held", "-", "set", "https://sign.up/e2e"],
             ["-", "OTHER", "-", "-", "unknown", "not", "read", "by", "any", "source", "and", "not", "held"],
         ]
@@ -677,7 +677,7 @@ async def test_keys_from_an_env_file_and_rejected_arguments(tmp_path: Path) -> N
         code, out, _ = await cli(addresses, "--catalog", "tests.e2e.no_held_catalog", "keys", "--template")
         assert code == 0 and "Held keys" not in out
         assert out.endswith(
-            "E2E_KEY=\n\n# --- --out: credentials of output destinations (README.md#outputs)\n# How: Password of an --out "
+            "E2E_KEY=\n\n# --- --out: credentials of output destinations (docs/operations.md#outputs)\n# How: Password of an --out "
             "destination whose URI names a user but no password (keeps it out of the process list).\n"
             "STREAM_CONSUMERS_OUTPUT_PASSWORD=\n"
         )
